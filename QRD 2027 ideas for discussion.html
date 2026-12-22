@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QRD 2027 ideas for discussion</title>
+<meta name="claude:search" content="A slide-style page of research ideas to discuss for a poster at QRD 2027, the quant, risk and data conference at IIT Bombay. Each slide gives one idea: the question, how it builds on earlier published work, the data, the method, what a January poster abstract would show and how feasible it is. Set in the UNSW Bengaluru look: yellow and navy, with a logo header and yellow footer band, like a seminar deck you click through.">
+<style>
+@font-face{font-family:Clancy;src:url(/_blob/6227f3ec7156064302b6b6361965715b) format("opentype");font-display:swap}
+@font-face{font-family:"Clancy Bold";src:url(/_blob/5662a6a7b82ae1c3e466000a272708c8) format("opentype");font-display:swap}
+@font-face{font-family:"Clancy Light";src:url(/_blob/366c31d2ebae9c6f0207e51ea7a3fe46) format("opentype");font-display:swap}
+:root{--y:#FFE102;--navy:#0A0D2E;--red:#C8102E;--gold:#8F6606;--body:#3F4452;--mute:#6B7080;--rule:#E4E6EB;--hd:#D5D8DE;--py:#FFF9E0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--navy);font:17px/1.5 Clancy,Arial,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+h1,h2,h3,b,strong,th{font-family:"Clancy Bold",Arial,sans-serif;font-weight:400}
+h1,h2,h3{color:var(--navy);margin:0 0 .35em}
+h1{font-size:clamp(36px,6.4vw,72px);line-height:1;letter-spacing:-2px}
+h2{font-size:clamp(28px,4vw,46px);line-height:1.08;letter-spacing:-1px}
+h3{font-size:18px;line-height:1.2;text-transform:uppercase;letter-spacing:1.5px}
+p{margin:0 0 .8em;max-width:72ch;color:var(--body)}
+ul{margin:0 0 .6em;padding-left:1.2em;color:var(--body)}li{margin-bottom:.4em}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+section{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;display:flex;flex-direction:column;background:#fff}
+.hdr{display:flex;align-items:center;gap:16px;padding:14px max(4vw,16px);flex-wrap:wrap}
+.hdr img{height:52px;width:auto}
+.hdr .sep{width:2px;height:44px;background:var(--hd)}
+.hdr .ctx{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--body);line-height:1.3}
+.hdr .sec{margin-left:auto;text-align:right;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--body);line-height:1.3}
+.hdr .sec b{display:block;color:var(--navy)}
+.hdr .sec i{display:block;width:56px;height:3px;background:var(--y);margin:4px 0 0 auto}
+.body{flex:1;padding:clamp(12px,2.5vw,36px) max(4vw,16px) 28px}
+.in{max-width:1240px;margin:0 auto}
+.ftr{background:var(--y);display:flex;align-items:center;justify-content:space-between;padding:8px max(4vw,16px);flex:none}
+.ftr img{height:36px;width:auto}
+.ftr span{font-size:15px;color:var(--navy)}
+.tag{font-family:"Clancy Bold",Arial,sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:14px;margin-bottom:10px}
+.hook{display:flex;gap:16px;align-items:center;font-size:clamp(17px,2vw,21px);color:var(--body);max-width:none;margin-bottom:24px}
+.hook::before{content:"";flex:none;width:64px;height:5px;background:var(--y)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.box{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:20px 22px;box-shadow:0 6px 24px rgba(10,13,46,.06)}
+.box h3{border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+/* cover */
+section.cover{background:var(--y)}
+section.cover .hdr .sep{background:rgba(10,13,46,.35)}
+section.cover .hdr .ctx,section.cover .hdr .sec{color:var(--navy)}
+section.cover .tag{color:var(--navy)}
+section.cover p{color:var(--navy)}
+.rule{width:120px;height:8px;background:var(--navy);margin:6px 0 20px}
+.pill{align-self:flex-start;display:inline-block;background:#fff;color:var(--navy);font-size:clamp(17px,2vw,21px);padding:12px 24px;border-radius:40px;margin-bottom:20px;max-width:100%}
+.tagline{font-family:"Clancy Light",Arial,sans-serif;text-transform:uppercase;letter-spacing:6px;font-size:15px;color:var(--navy)}
+.covercard{background:#fff;border-radius:16px;padding:22px 28px;box-shadow:0 8px 28px rgba(10,13,46,.10)}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:22px 0 6px;border-top:4px solid var(--navy)}
+.tl div{padding:14px 10px 0 0;position:relative}
+.tl div::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--navy)}
+.tl div.hot::before{background:var(--y);border-color:var(--navy)}
+.tl b{display:block;font-size:clamp(20px,2.8vw,32px);line-height:1;color:var(--navy)}
+.tl span{font-size:14px;color:var(--body)}
+@media(max-width:600px){.tl{grid-template-columns:minmax(0,1fr);border-top:0;border-left:4px solid var(--navy);margin-left:10px}.tl div{padding:0 0 16px 22px}.tl div::before{top:0;left:-12px}}
+.big{display:flex;flex-wrap:wrap;gap:22px 44px;margin:6px 0 24px}
+.big div{font-size:14px;color:var(--mute);max-width:16em}.big b{display:block;font-size:clamp(30px,4.2vw,52px);line-height:1;color:var(--navy);margin-bottom:4px}
+.meter{display:grid;gap:10px;margin-top:4px}
+.m{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:15px;color:var(--body)}
+.m i{display:block;height:14px;background:#EEF0F3;border-radius:7px;position:relative;border:1px solid var(--rule)}
+.m i s{position:absolute;inset:-1px auto -1px -1px;background:var(--navy);border-radius:7px}
+.m.top i s{background:var(--y);outline:2px solid var(--navy)}
+.m em{font-style:normal;font-family:"Clancy Bold",Arial,sans-serif;text-align:right;color:var(--navy)}
+.idea .box p,.idea .box li{font-size:16px}
+.abs{background:var(--py);border:2px solid var(--y);border-radius:16px;padding:16px 22px;margin-top:18px;color:var(--navy)}
+.abs b{display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:2px;font-size:14px;color:var(--gold)}
+table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--body)}
+th{font-family:Clancy,Arial,sans-serif;font-size:14px;color:var(--mute)}
+tr.pick td{color:var(--navy);font-family:"Clancy Bold",Arial,sans-serif;background:var(--py)}
+tr.pick td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+.num{font-family:"Clancy Bold",Arial,sans-serif;color:var(--gold);margin-right:4px}
+ol.qs{padding-left:0;list-style:none;counter-reset:q;display:grid;gap:12px;margin:0}
+ol.qs li{counter-increment:q;display:grid;grid-template-columns:3em minmax(0,1fr);gap:12px;align-items:start;font-size:clamp(16px,1.8vw,19px);color:var(--body);background:#fff;border:1px solid var(--rule);border-radius:16px;padding:14px 18px;margin:0}
+ol.qs li::before{content:"0" counter(q);font-family:"Clancy Bold",Arial,sans-serif;color:var(--gold);font-size:22px}
+.note{font-size:13px;color:var(--mute)}
+nav{display:flex;align-items:center;gap:8px;padding:8px max(4vw,16px);border-top:1px solid var(--rule);background:#fff}
+nav button{font:16px/1 "Clancy Bold",Arial,sans-serif;min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+nav button.pri{background:var(--navy);color:#fff}
+nav button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+nav button:disabled{opacity:.3;cursor:default}
+#count{margin-left:auto;font-size:14px;color:var(--body)}
+#dots{display:flex;gap:5px;flex-wrap:wrap}
+#dots button{min-width:30px;min-height:30px;padding:0;font-size:12px;border-width:1.5px}
+#dots button.on{background:var(--y);border-color:var(--navy);color:var(--navy)}
+@media(max-width:560px){#dots{display:none}.hdr .ctx{display:none}.hdr .sep{display:none}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<section class="cover" aria-label="Title" data-s="Discussion|22 Dec 2026">
+<div class="in">
+ <div class="tag">For discussion with Divya Aggarwal Ma'am</div>
+ <h1>Four research ideas for a poster at QRD 2027</h1>
+ <div class="rule"></div>
+ <div class="pill">Which question could I answer with real results in 19 days, building on your work?</div>
+ <div class="covercard">
+  <div class="tl" id="tl"></div>
+  <p class="note" style="margin:6px 0 0">Dates from QRD's own call for papers. All presentations are in person at IIT Bombay.</p>
+ </div>
+ <p class="tagline" style="margin-top:20px">Prepared by Daksh Kashyap</p>
+</div>
+</section>
+
+<section aria-label="What QRD wants" data-s="QRD 2027|What it asks for">
+<div class="in">
+ <div class="tag">QRD 2027</div>
+ <h2>What the conference asks for</h2>
+ <p class="hook">The Conference on Quant, Risk &amp; Data, run by the IITB-Citadel Securities Quantitative Research Lab with RTQF at IISc Bangalore, 4 to 6 March at VMCC, IIT Bombay.</p>
+ <div class="big">
+  <div><b>350–500</b>words in a poster abstract</div>
+  <div><b>10 Jan</b>poster abstracts due</div>
+  <div><b>₹2,000</b>student poster fee, early bird, plus GST</div>
+  <div><b>₹1.5 lakh</b>in paper and poster prizes</div>
+ </div>
+ <div class="two">
+  <div class="box">
+   <h3>Six themes</h3>
+   <ul id="themes"></ul>
+  </div>
+  <div class="box">
+   <h3>What a poster abstract must have</h3>
+   <ul>
+    <li>The research problem, objectives, method, key findings and original contribution.</li>
+    <li>Preliminary or completed results, not just a plan.</li>
+    <li>A0 portrait poster after acceptance, printed and brought in person.</li>
+   </ul>
+   <h3 style="margin-top:14px">Two things to check</h3>
+   <ul>
+    <li>The poster page lists researchers, academics, doctoral and postgraduate students and industry as eligible. It doesn't mention undergraduates, though the fee table has a UG category.</li>
+    <li>Full papers are due 31 Dec, which is too close. A poster is the realistic route.</li>
+   </ul>
+  </div>
+ </div>
+</div>
+</section>
+
+<section aria-label="Where our interests meet" data-s="Fit|Your work and my goals">
+<div class="in">
+ <div class="tag">Fit</div>
+ <h2>Where your work and my goals meet</h2>
+ <p class="hook">Your papers keep asking whether prices are predictable and what moves them. I want to build that kind of model in code, for markets that move fast.</p>
+ <div class="two">
+  <div class="box">
+   <h3>Your published work</h3>
+   <ul id="hers"></ul>
+  </div>
+  <div class="box">
+   <h3>What I bring and where I'm heading</h3>
+   <ul>
+    <li>C, C++ and Python. I build bots and simulations: a C++ Battlecode bot that peaked in the global top 4, and trading bots for IIT Bombay's TradeRush.</li>
+    <li>Interest in stochastic processes and market microstructure.</li>
+    <li>Aiming for quant trading and research internships, such as Jane Street and Hudson River Trading.</li>
+    <li>I've already read up on the October 2025 crypto crash and auto-deleveraging.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="abs"><b>The overlap</b>Testing forecasts honestly against a random walk, using sentiment and leverage as signals, and tail risk when markets change regime.</div>
+</div>
+</section>
+
+<div id="ideas" style="display:contents"></div>
+
+<section aria-label="Comparing the ideas" data-s="Compare|Four ideas">
+<div class="in">
+ <div class="tag">Side by side</div>
+ <h2>How the four ideas compare</h2>
+ <p class="hook">Idea 1 is the fastest to finish and builds most on your work. Idea 2 is the one that fits me best.</p>
+ <div class="scroll" style="overflow-x:auto"><table id="cmp"></table></div>
+ <p class="note" style="margin-top:8px">Scores out of 5 are my own judgement, not measurements.</p>
+ <div class="abs"><b>What I'd suggest</b>Start with idea 1 as a poster for 10 Jan, since the method and data are already worked out in your paper. Keep idea 2 running alongside as my own angle, and treat idea 3 as a longer project for a later paper.</div>
+</div>
+</section>
+
+<section aria-label="Questions for Ma'am" data-s="Questions|To ask today">
+<div class="in">
+ <div class="tag">To ask today</div>
+ <h2>Questions for you</h2>
+ <p class="hook">What would make this poster possible by 10 January?</p>
+ <ol class="qs">
+  <li>Which of these ideas interests you most, or is there a question from your own work you'd rather I take on?</li>
+  <li>Would you be willing to supervise or co-author the poster?</li>
+  <li>For idea 1, could I start from the data and set-up of your carbon price paper?</li>
+  <li>Can undergraduates submit posters? Should I email the organisers, or would you rather ask?</li>
+  <li>Could UNSW Bengaluru support the registration fee and the trip to Mumbai in March?</li>
+ </ol>
+</div>
+</section>
+
+<section aria-label="Sources" data-s="Sources|Where this comes from">
+<div class="in">
+ <div class="tag">Sources</div>
+ <h2>Where this comes from</h2>
+ <p class="hook">Which facts are checked, and which still need checking?</p>
+ <div class="two">
+  <div class="box">
+   <h3>Read for this page</h3>
+   <ul>
+    <li>QRD 2027 website: home, call for papers, registration, speakers and workshops pages (read 21 Dec 2026).</li>
+    <li>MDI Gurgaon faculty page listing Divya Aggarwal's publications.</li>
+    <li>Ganguly, Sengupta and Aggarwal, Predicting EU Emissions Allowance Prices Using Macroeconomic Indicators and Hybrid AI Models, Journal of Forecasting 45 (2026).</li>
+    <li>Chitra, Autodeleveraging: Impossibilities and Optimization (arXiv, Nov 2025).</li>
+    <li>Chitra and others, Autodeleveraging as Online Learning (arXiv, Feb 2026).</li>
+    <li>Campbell, Hey, Moallemi and Nutz, Risk-Based Auto-Deleveraging (arXiv, Mar 2026).</li>
+    <li>He, Manela, Ross and von Wachter, Fundamentals of Perpetual Futures (arXiv).</li>
+    <li>Binance futures API documentation (funding rate history).</li>
+   </ul>
+  </div>
+  <div class="box">
+   <h3>Not yet confirmed</h3>
+   <ul>
+    <li>Whether undergraduates may submit posters.</li>
+    <li>Whether QRD offers any travel support. Its pages mention none.</li>
+    <li>The exact contents of the public Hyperliquid replay data for idea 3. I haven't opened it yet.</li>
+    <li>Which free source gives the same EUA price series as the paper.</li>
+   </ul>
+  </div>
+ </div>
+</div>
+</section>
+
+</main>
+<nav aria-label="Slides">
+ <button id="prev" aria-label="Previous slide">←</button>
+ <button id="next" class="pri" aria-label="Next slide">→</button>
+ <div id="dots"></div>
+ <span id="count"></span>
+</nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const TL=[['22 Dec','today',1],['31 Dec','full papers due',0],['10 Jan','poster abstracts due',1],['15 Jan','poster decisions',0],['4–6 Mar','conference, IIT Bombay',0]];
+$('tl').innerHTML=TL.map(([d,s,h])=>`<div class="${h?'hot':''}"><b>${d}</b><span>${s}</span></div>`).join('');
+const TH=['Stochastic modelling, derivatives and financial engineering','Financial econometrics, statistical learning and time series','Market microstructure, high-frequency and quantitative trading','Portfolio optimisation, asset pricing and investment strategies','Computational intelligence and high-performance computing','Risk modelling, financial stability, Indian markets and digital assets'];
+$('themes').innerHTML=TH.map((t,i)=>`<li><span class="num">${i+1}</span> ${t}</li>`).join('');
+const HER=['<b>Forecasting with machine learning:</b> EU carbon permit prices, where XGBoost beat an LSTM (Journal of Forecasting, 2026), and Bitcoin prices with EEMD and SVM (2020).','<b>Random walk tests:</b> Bitcoin (2019) and Korea\'s KOSPI (2018).','<b>Market sentiment:</b> a review of how to define and measure it (2018), and Indian sentiment and returns (2018).','<b>Risk:</b> downside beta in Indian equities (2022), and ESG with cost of capital and beta (2023).','<b>Behaviour under uncertainty:</b> ambiguity attitudes and loss aversion in experiments (2020, 2021).'];
+$('hers').innerHTML=HER.map(h=>`<li>${h}</li>`).join('');
+
+const IDEAS=[
+ {t:'Does machine learning really beat a random walk for carbon prices?',hook:'Your carbon paper shows XGBoost forecasts next-day EUA prices with about 1% error. The next question is how much of that is skill beyond "tomorrow equals today".',
+  fit:['Builds directly on your Journal of Forecasting paper.','Joins it with your random walk papers on Bitcoin and KOSPI.','QRD theme 2: financial econometrics and time series.'],
+  data:'Daily EUA prices (the S&amp;P GSCI index the paper used, or EUA futures), Brent, European TTF gas in place of US Henry Hub, EUR/USD and the DAX, 2020 to 2025.',
+  method:['Rebuild the paper\'s pipeline in Python with the same 60-day windows and time-ordered splits.','Add the naive "no change" forecast and score every model with MASE.','Run Diebold–Mariano tests between models.','Compare training once with rolling retraining across the Feb 2022 break.'],
+  abs:'A results table showing whether each model beats the random walk (MASE below 1), the Diebold–Mariano p-values, and errors before and after Feb 2022.',
+  sc:[5,3,5]},
+ {t:'Are perpetual futures funding rates a sentiment gauge that predicts crypto returns?',hook:'Funding rates show, every 8 hours, how much leveraged traders pay to stay long. They are a public, market-wide measure of crowd sentiment.',
+  fit:['Applies your work on measuring sentiment to a market that trades around the clock.','Links to your Bitcoin random walk and forecasting papers.','QRD theme 3: market microstructure and quantitative trading.'],
+  data:'Binance funding rate history (free, every 8 hours) and Binance price data for the top 20 perpetual futures, 2022 to 2025.',
+  method:['Treat the funding rate as a sentiment index and model it as a mean-reverting (Ornstein–Uhlenbeck) process.','Test whether extreme funding predicts the next 8 hours\' returns and volatility.','Compare calm periods with the October 2025 crash.'],
+  abs:'Half-lives of funding rates for each coin, and regression results on whether extreme funding comes before reversals or volatility spikes.',
+  sc:[4,5,4]},
+ {t:'Who pays when an exchange runs short? Auto-deleveraging on 10 October 2025',hook:'In 12 minutes, Hyperliquid force-closed $2.1 billion of profitable positions to cover losses. Recent papers say it took about $45 to 52 million more than it needed.',
+  fit:['A fairness and incentives question your behavioural lens suits.','Fits my interest in stochastic systems and simulation.','QRD theme 6: financial stability and digital assets.'],
+  data:'The public replay of the 10 Oct 2025 Hyperliquid event, which the online learning paper says is public. I still need to confirm it includes each account\'s leverage.',
+  method:['Reproduce the published $45 to 52 million excess as a check.','Apply the Columbia "most leveraged first" rule, which has only been tested in theory so far.','Compare it with Hyperliquid\'s queue and Chitra\'s optimised rule: excess taken, accounts hit and leverage left.'],
+  abs:'One table comparing three rules round by round on the real event, which no paper I found has done.',
+  sc:[2,5,3]},
+ {t:'Does downside risk matter more when Indian markets change regime?',hook:'Your 2022 paper tested downside beta in Indian equities. COVID and the 2022 energy shock give two clear breaks to test it across.',
+  fit:['Extends your downside beta paper and the structural break tests in your carbon paper.','QRD theme 6 calls out Indian markets.'],
+  data:'Daily prices of Nifty 50 stocks and the index, 2015 to 2025.',
+  method:['Estimate rolling downside and standard betas.','Test which one explains returns better before and after each break, with Chow and Bai–Perron tests.'],
+  abs:'Whether downside beta carries a larger risk premium in stress regimes than in calm ones.',
+  sc:[4,2,4]}
+];
+const SHORT=['Carbon forecasts vs random walk','Funding rates as sentiment','Auto-deleveraging replay','Downside risk across regimes'];
+const LBL=['Fit with your work','Fit with my goals','Doable by 10 Jan'];
+const meter=s=>`<div class="meter">${s.map((v,i)=>`<div class="m${v===5?' top':''}"><span>${LBL[i]}</span><i><s style="width:${v*20}%"></s></i><em>${v}/5</em></div>`).join('')}</div>`;
+$('ideas').outerHTML=IDEAS.map((x,i)=>`<section class="idea" aria-label="Idea ${i+1}" data-s="Idea ${i+1}|${SHORT[i]}"><div class="in">
+ <div class="tag">Idea ${i+1} of ${IDEAS.length}</div>
+ <h2>${x.t}</h2>
+ <p class="hook">${x.hook}</p>
+ <div class="two">
+  <div>
+   <div class="box"><h3>Why it fits</h3><ul>${x.fit.map(f=>`<li>${f}</li>`).join('')}</ul></div>
+   <div class="box" style="margin-top:14px"><h3>Data</h3><p>${x.data}</p></div>
+  </div>
+  <div>
+   <div class="box"><h3>Method</h3><ul>${x.method.map(f=>`<li>${f}</li>`).join('')}</ul></div>
+   <div class="box" style="margin-top:14px"><h3>How it scores</h3>${meter(x.sc)}</div>
+  </div>
+ </div>
+ <div class="abs"><b>What a 10 Jan poster abstract would show</b>${x.abs}</div>
+</div></section>`).join('');
+$('cmp').innerHTML=`<thead><tr><th>Idea</th>${LBL.map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${IDEAS.map((x,i)=>`<tr class="${i===0?'pick':''}"><td>${i+1}. ${SHORT[i]}</td>${x.sc.map(v=>`<td>${v}/5</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+const deck=$('deck');const S=[...deck.querySelectorAll('section')];
+const LW='/_blob/d557e70bfa12e9d016c79a2c5e8b2203',LY='/_blob/2a85bbb76eac2c051e469eb678bf6b36';
+S.forEach((s,i)=>{const [a,b]=(s.dataset.s||'|').split('|');const cov=s.classList.contains('cover');
+ const inner=s.innerHTML;
+ s.innerHTML=`<header class="hdr"><img src="${cov?LY:LW}" alt="UNSW Bengaluru"><span class="sep"></span><span class="ctx">Quant research<br>QRD 2027 discussion</span><span class="sec"><b>${a}</b>${b}<i></i></span></header><div class="body">${inner}</div>${cov?'':`<footer class="ftr"><img src="${LY}" alt="UNSW Bengaluru"><span>${i+1}</span></footer>`}`});
+$('dots').innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-label="Go to slide ${i+1}">${i+1}</button>`).join('');
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})};
+function mark(){cur=Math.round(deck.scrollLeft/deck.clientWidth);$('count').textContent=`${cur+1} / ${S.length}`;$('prev').disabled=cur===0;$('next').disabled=cur===S.length-1;[...$('dots').children].forEach((b,i)=>b.classList.toggle('on',i===cur))}
+deck.addEventListener('scroll',()=>requestAnimationFrame(mark));
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+$('dots').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+const ro=new ResizeObserver(()=>{deck.scrollLeft=cur*deck.clientWidth;mark()});ro.observe(deck);
+mark();
+}
+</script>
+</body>
+</html>
