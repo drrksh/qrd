@@ -6,9 +6,9 @@
 <title>QRD 2027 ideas for discussion</title>
 <meta name="claude:search" content="A slide-style page of research ideas to discuss for a poster at QRD 2027, the quant, risk and data conference at IIT Bombay. Each slide gives one idea: the question, how it builds on earlier published work, the data, the method, what a January poster abstract would show and how feasible it is. Set in the UNSW Bengaluru look: yellow and navy, with a logo header and yellow footer band, like a seminar deck you click through.">
 <style>
-@font-face{font-family:Clancy;src:url(/_blob/6227f3ec7156064302b6b6361965715b) format("opentype");font-display:swap}
-@font-face{font-family:"Clancy Bold";src:url(/_blob/5662a6a7b82ae1c3e466000a272708c8) format("opentype");font-display:swap}
-@font-face{font-family:"Clancy Light";src:url(/_blob/366c31d2ebae9c6f0207e51ea7a3fe46) format("opentype");font-display:swap}
+@font-face{font-family:Clancy;src:url(assets/Clancy-Regular.otf) format("opentype");font-display:swap}
+@font-face{font-family:"Clancy Bold";src:url(assets/Clancy-Bold.otf) format("opentype");font-display:swap}
+@font-face{font-family:"Clancy Light";src:url(assets/Clancy-Light.otf) format("opentype");font-display:swap}
 :root{--y:#FFE102;--navy:#0A0D2E;--red:#C8102E;--gold:#8F6606;--body:#3F4452;--mute:#6B7080;--rule:#E4E6EB;--hd:#D5D8DE;--py:#FFF9E0}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -294,7 +294,7 @@ $('ideas').outerHTML=IDEAS.map((x,i)=>`<section class="idea" aria-label="Idea ${
 $('cmp').innerHTML=`<thead><tr><th>Idea</th>${LBL.map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${IDEAS.map((x,i)=>`<tr class="${i===0?'pick':''}"><td>${i+1}. ${SHORT[i]}</td>${x.sc.map(v=>`<td>${v}/5</td>`).join('')}</tr>`).join('')}</tbody>`;
 
 const deck=$('deck');const S=[...deck.querySelectorAll('section')];
-const LW='/_blob/d557e70bfa12e9d016c79a2c5e8b2203',LY='/_blob/2a85bbb76eac2c051e469eb678bf6b36';
+const LW='assets/unsw-bengaluru-logo-white.png',LY='assets/unsw-bengaluru-logo-yellow.png';
 S.forEach((s,i)=>{const [a,b]=(s.dataset.s||'|').split('|');const cov=s.classList.contains('cover');
  const inner=s.innerHTML;
  s.innerHTML=`<header class="hdr"><img src="${cov?LY:LW}" alt="UNSW Bengaluru"><span class="sep"></span><span class="ctx">Quant research<br>QRD 2027 discussion</span><span class="sec"><b>${a}</b>${b}<i></i></span></header><div class="body">${inner}</div>${cov?'':`<footer class="ftr"><img src="${LY}" alt="UNSW Bengaluru"><span>${i+1}</span></footer>`}`});
